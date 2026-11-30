@@ -4250,3 +4250,9 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 脚本自身 BOM 坑复现：无 BOM 的 UTF-8 .ps1 在 PowerShell 5.1 下含中文路径即退出码 1、日志不生成；改存 UTF-8 with BOM 后通过。
 - 入库调整：`.gitignore` 放行 `_backup/backup-loop.ps1`、`_backup/backup-hourly.cmd`；`backup.sh` 的 `git add` 列表同步补这两个文件（否则换机/重装后兜底脚本不在仓里）；`hourly.log` 不入库（本机证据，含路径与运行噪音）。
 - 备份：本轮改动已跑 backup.sh 并推送 kb-backup。
+## [2026-11-30 16:38] 备份链路真故障 | 推送一直失败（upstream 缺失＋死代理），已修 | 影响：_backup/backup.sh、CLAUDE.md(二.8)、wiki/log.md
+- 用户问"收尾是否真备份了"，逐层查下来挖出**两个实际故障**，此前"备份已完成"的判断不成立：
+  1. **`main` 没有 upstream**：`git push` 直接 `fatal: The current branch main has no upstream branch`，而 backup.sh 里写的是 `git push 2>/dev/null`，报错被吞，脚本只打印"推送失败…下次补推"并 `exit 0`。后果：16:09 之后每次"收尾备份"都只落到本地 commit，远端停在 `58d5524`。已修：设 `branch.main.merge/remote` 跟踪＋`push.autoSetupRemote=true`，脚本改为显式 `git push origin HEAD:main`，且不再吞 stderr。
+  2. **注册表残留死代理**：`ProxyEnable=0`（系统代理关闭）但 `ProxyServer` 仍留着 `127.0.0.1:58309`，脚本无条件采信并 export `https_proxy` → 直连本可成功，反被导去死端口（`Failed to connect to github.com:443 over proxy 127.0.0.1`）。已修：先读 `ProxyEnable`，非 `0x1` 直接 return，不设代理。
+- 修复后实测三连：`20d06c3`、`7ed42f6` 两次提交均"推送成功"，`ls-remote origin main` 与本地 HEAD 一致；再跑一次输出 `NO_CHANGES`（幂等正常）。
+- 教训（写进方法库用）：备份脚本不能"失败静默"——本次两个故障都被 `2>/dev/null` 与 `exit 0` 掩盖了 30 分钟。今后改 backup.sh 必须保留可见报错，且收尾核对**远端 SHA**，不能只看脚本输出。
