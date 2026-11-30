@@ -4281,3 +4281,10 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 本轮顺手修的前提：Python 3.12.10 原是裸装（docx/openpyxl/pptx/requests/Pillow/PyMuPDF/lxml 全缺，等于一切 .py 工具都跑不了），已 `pip install` 七个库并复核 7/7 OK。
 - 未擅自做的三件（已列 8.5 待拍板）：①8 个脚本分三批重建；②24 条 .mdc 不重建、改为把硬约束集中进 CLAUDE.md；③四份技能目录是否重建联接。
 - 备份：已跑 backup.sh，远端同步。
+
+## [2026-11-30 16:48] 更新 | 飞书 API 实读：名称「赵妮的智能助手」、机器人已发版；实体页改名 | 影响：entities/飞书应用-赵妮的智能助手（新建并取代旧页）、entities/飞书应用-赵妮的飞书应用（删除）、index.md、concepts/飞书推送通道、notes/敏感凭证索引
+- 用 App ID＋Secret 换 tenant_access_token 后实读：`GET /application/v6/applications/cli_ab878f3dd7b89ce4` 与 `GET /bot/v3/info`。
+- 实测：app_name=**赵妮的智能助手**；status=1；PC／移动默认能力 **bot**；回调 websocket，当前只订阅 `card.action.trigger`；`online_version_id` 已存在（已发版）；bot open_id `ou_61710fe76cf24d5019eb43531a51dc68`；所有者 `ou_dcf6…901a`（赵妮本人）。
+- 已开 50 余项 scope：消息发送（send_as_bot／multi_users／update／recall）、消息读取（readonly／p2p／group_at）、群管理、docx 读写与评论、wiki 节点、云空间元数据、通讯录基础、卡片、机器人菜单与 Slash Command。**未开** minutes／sheets／calendar。
+- 更正上一条的假设：不是“未配机器人、未发版”，而是**已发版的机器人**；但仍**未订阅 `im.message.receive_v1`**，普通用户消息不会推送给它，要“发链接就入库”必须补这条事件。
+- 页面改名：`飞书应用-赵妮的飞书应用` → `飞书应用-赵妮的智能助手`（旧页删除）；log 历史行按红线保留旧名不改。
