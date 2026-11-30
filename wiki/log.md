@@ -4296,3 +4296,9 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 实测 `lark-cli im +chat-list --as bot` 返回 `ok:true`，token 有效、API 通道打通；bot 当前不在任何群（chats 为空属正常）。
 - 安全：三个临时脚本（`_verify-feishu.py`／`_configure-lark.py`／`_inspect-fields.ps1`）用完即删，加密库目录无明文残留。
 - 页面补登 CLI 配置状态＋实测结果，待办勾掉「凭证验真／CLI 配置」两项；**开通边界**：能发消息，未订阅 `im.message.receive_v1` 故收不到普通消息，妙记 scope 未开。
+
+## [2026-11-30 16:47] 实测 | 赵妮飞书私聊推送成功 | 影响：entities/飞书应用-赵妮的智能助手.md
+- 用户要求「给赵妮的飞书发一条消息」。先 `im +messages-send --dry-run` 预览请求（bot 身份／open_id 收件／text 内容），确认无误后实发。
+- 回执：`ok:true`，`message_id=om_x100b7fe7cc2e611ccfd6c1febec037e`，私聊 `chat_id=oc_954e211ab655d11013bb7e954f0cf235`，`create_time=16:47:42`。
+- 内容：「赵妮，飞书通道已打通：这是『赵妮的智能助手』发出的测试消息。」
+- 结论：**机器人→赵妮本人私聊已打通**，通知推送可直接用此落点（open_id `ou_dcf63a73301631f23044f2c405eb901a`）；仍收不到普通消息（缺 `im.message.receive_v1`）、读不了妙记（缺 minutes scope）。
