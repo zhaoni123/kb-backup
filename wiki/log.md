@@ -4134,7 +4134,8 @@ aw/93_AI短剧/_00_生产流水线/02_九道gate验收表.md 增「附：片型�
 - 另：C 盘剩余空间约 2.9GB，后续装大模型/权重前需先清盘。
 
 ## [2026-11-30 13:41] 环境 | Obsidian 仓库启用 Claudian 插件 | 影响：.obsidian/plugins/realclaudian/（新建）、.obsidian/community-plugins.json（新建）
-- 用户要求装 Claudian（插件 ID ealclaudian，仓库 YishenTu/claudian，桌面独占）。
+- 用户要求装 Claudian（插件 ID 
+ealclaudian，仓库 YishenTu/claudian，桌面独占）。
 - 实测本机 winget 装的 Obsidian 为 1.15.1，插件要求 ≥1.13.0，符合。
 - 动作：手动下载 release 2.3.49 的 main.js / manifest.json / styles.css 到 D:\赵妮知识库\.obsidian\plugins\realclaudian\；写入 community-plugins.json = ["realclaudian"]；重启 Obsidian。
 - 卡点：community plugins 开关存在 Electron localStorage（键名含 vault id），不在仓库配置里，外部改不了 → 需在 Obsidian 弹窗点「Trust author and enable plugins」一次。
@@ -4158,8 +4159,10 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 更新技能目录页三处过时段落（接入现状／使用规则／git 段）。
 ## [2026-11-30 14:49] 配置 | Obsidian 目录设置＋Claude Code 接 DeepSeek | 影响：.obsidian/app.json、~/.claude/settings.json、wiki/notes/敏感凭证索引.md
 - 用户要求「相关目录按知识库要求配置正确，同时把 deepseek 配好，apikey 在知识库中有」。
-- **Obsidian 文件与链接（改写 .obsidian/app.json，改前先关进程避免退出时覆盖）**：新建笔记 → wiki/notes（依据 CLAUDE.md 3.3：页面必须落六子目录之一、不许躺 wiki 根）；附件 → aw/00_收件箱/截图（依据 3.4：拖入／粘贴图片、截图落此处）；内部链接类型 shortest；useMarkdownLinks=false（双链一律 [[页面名]]）；lwaysUpdateLinks=true（Ingest 移文件时要跟链）。
-- **已知局限**：Obsidian 附件路径只有一个设置，非图片原件（PDF/Word/压缩包）也会落到 截图/，需人工挪到 aw/00_收件箱/文件/。
+- **Obsidian 文件与链接（改写 .obsidian/app.json，改前先关进程避免退出时覆盖）**：新建笔记 → wiki/notes（依据 CLAUDE.md 3.3：页面必须落六子目录之一、不许躺 wiki 根）；附件 → 
+aw/00_收件箱/截图（依据 3.4：拖入／粘贴图片、截图落此处）；内部链接类型 shortest；useMarkdownLinks=false（双链一律 [[页面名]]）；lwaysUpdateLinks=true（Ingest 移文件时要跟链）。
+- **已知局限**：Obsidian 附件路径只有一个设置，非图片原件（PDF/Word/压缩包）也会落到 截图/，需人工挪到 
+aw/00_收件箱/文件/。
 - **Claude Code 接 DeepSeek**：新建 C:\Users\妮\.claude\settings.json，env 写 ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic、ANTHROPIC_AUTH_TOKEN=密库 deepseek-current 的 key、ANTHROPIC_MODEL／SMALL_FAST_MODEL=deepseek-chat。实测 claude -p "只回复两个字：正常" 返回「正常」，端到端通；仅有一条「不识别 deepseek-chat、按 1m 上下文假定」的提示，无害。
 - **明文登记**：key 明文存于上述 settings.json（程序运行必需），已补进 [[敏感凭证索引]] 第六节。
 - **插件状态**：用户已点信任弹窗，localStorage enable-plugin-<vaultid>=true；community-plugins.json 现为 ["realclaudian","editing-toolbar"]，Claudian 已加载（localStorage 见 claudian.deviceSettingsKey），尚无 data.json。
@@ -4327,3 +4330,15 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 发票：号码 `26412000004142777281`，2026-10-27，销售方创界（91610131MADRXRMN7Y）→ 购买方云网（91410100MA9FBHNU5H），技术服务费 298.16＋税 17.89＝**316.05**，备注“2026年6-7月技术服务费”，开票人代梦。
 - 冲突（按红线不裁决，页标 `conflicting`）：①**同额反向**——备注 3 说创界应付云网 316.05，发票却是创界开给云网 316.05；②结算单**甲方未签章**，仅乙方创界盖章；③备注 1 的“附表”未提供；④跨 7-15 调价日但表内未逐笔标日期，无法拆 10%/25%；⑤结算单只写“云网科技”简称，与发票全称的同一性属推断。
 - 落盘：两份 PDF＋两份 `_提取.md` 已从 `00_收件箱/文件/` 移入 `raw/30_财务/2026-11-30_河南广电交接_结算单与发票/`；收件箱非说明文件归零。
+
+## [2026-11-30 17:43] Ingest | 伟萍交接资料·社保公积金缴纳明细表入库 | 影响：notes/2026-10-22_人员社保公积金缴纳明细.md（新建）、entities/赵妮.md、entities/朱腾腾.md、entities/倪永存.md、concepts/工资.md、index.md、notes/问答归档-2026-11.md、raw/30_财务/2026-10-22_人员社保公积金缴纳明细表.png
+- 源件 `D:\伟萍交接资料\社保缴纳.png`（64,410 B，2026-10-22 11:11）；读图识别为月度社保公积金缴费明细表，可见 4 人：朱腾腾、赵妮、唐晓宇、倪永存（序号 1、2、4、5，缺 3）。
+- 归桶：复制（非移动）入 `raw/30_财务/`，命名 `2026-10-22_人员社保公积金缴纳明细表.png`；源/副本 MD5 一致（`62961940FAD323A0A80ABE519341F6DF`），库外原件保留。
+- 建页 [[2026-10-22_人员社保公积金缴纳明细]]：录费率口径、4 人逐行明细、合计勾稽与缺口；[[赵妮]]、[[朱腾腾]]、[[倪永存]] 实体页各补一条缴费记录，[[工资]] 概念页挂指针；index.md 登记一行；问答归档追加一条。
+- 口径标注：末列总计 14,635.88 元与可见 4 人逐行加总一致；中间险种合计行高于逐笔加总且序号缺 3，疑含未显示人员，待核；金额未与社保/公积金缴费凭证核对；唐晓宇无实体页，身份待补。
+
+## [2026-11-30 17:50] ingest | 伟萍交接《工作事项》docx 入库（工商税务·出纳网银·供应链·5G·惠购五块操作清单） | 影响：topics/伟萍交接-工作事项清单（新建）、index.md、raw/30_财务/2026-11-30_伟萍交接_工作事项/
+- 用户交付 `D:\伟萍交接资料\工作事项.docx`，经 editor_sdk 转 HTML 全文识读；原件**复制非移动**入库 `raw/30_财务/2026-11-30_伟萍交接_工作事项/2026-11-30_伟萍交接_工作事项_原件.docx`，MD5（FC95CD0F007A14436AE5ED709D5DF390）源/副本校验一致，`D:\伟萍交接资料` 原件未动。
+- 新建 [[伟萍交接-工作事项清单]]：五块周期工作清单——①工商税务（个税扣缴端 6 主体零申报、电子税务局网页申报、电信增值许可月报/年报、工商年报、创界社保公积金）②出纳网银及收银平台（平安/浙商一般户、华夏/浙商/平安/恒丰 U 盾、富友收款码、通联云梯与 POS、大熊企服灵工平台）③供应链（图片表格待识读）④5G 业务（山东/陕西/河南/云网/湖北保证金与佣金进度、工号保证金未退 6 笔约 3.45 万+0.8 万+0.35 万）⑤广电惠购（安阳 9-30 余额 1.25 万、开封 9-30 余额 1.2435 万，与 [[广电惠购商家预充值流水台账]] 时点差异已标注未逐笔核对）。
+- **脱敏执行**：原件含法人身份证号明文、银行账号、个税/网银/U 盾/平台密码十余组，页面一律掩码或"见原件"；正则校验页面无 18 位完整身份证号、无密码明文；明文只在 raw 原件（raw 不入 git）。
+- 待办登记：红字 2 条（电子税务局绑定新经办人、工信部账号换绑手机）＋雨不停两 U 盾欠费限制＋陕西 2026 年 1-8 月佣金未收款＋山东对账邮箱断供＋4 张 EMF 图片表格待识读；index.md 主题表登记一行。
