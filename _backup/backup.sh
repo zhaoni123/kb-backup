@@ -42,9 +42,10 @@ fi
 
 # 4. 提交并推送
 git commit -m "$MSG" || { echo "[backup] commit 失败"; exit 1; }
-if git push 2>/dev/null; then
+# 2026-11-30 修：原先 `git push` 依赖 upstream，main 未设 upstream 时会 fatal 但被 2>/dev/null 吞掉，表现为"本地有 commit、远端不动"。改为显式目标分支。
+if git push origin HEAD:main; then
   echo "[backup] 推送成功"
 else
-  echo "[backup] 推送失败（可能无网络或未配远端）；下次运行会补推。"
+  echo "[backup] 推送失败（见上方 git 报错：无网络/凭据失效/被拒）；下次运行会补推。"
   exit 0
 fi
