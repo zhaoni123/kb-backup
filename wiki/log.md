@@ -4271,3 +4271,13 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 加密库条目 `feishu-zhaoni-20261130` 更新：`type=app_secret`、`app_id=cli_ab878f3dd7b89ce4`、状态「在用（已验真）」；取用 `secrets.ps1 copy feishu-zhaoni-20261130`。
 - 截图与提取件从 `00_收件箱/截图/` 移入 `raw/80_日常杂项/`；新建实体页；[[敏感凭证索引]]、[[飞书推送通道]] 补指针；全局 index 加一行。
 - 待确认：应用具体用途、是否加机器人能力、scope、版本发布与可用范围；与「雨不停的飞书 CLI」的取舍。
+
+## [2026-11-30 17:05] 工作习惯执行层核验 | 28 条有落点的：能跑 12／有条件 6／缺件 10 | 影响：[[2026-11-30_本机工具全量部署台账]]（新增第八节）、[[工作要求与习惯]]（第5节加实况行）、wiki/log.md
+- 核法：把《工作要求与习惯》第 4 节 53 条里**写了执行层落点**的逐条去本机找实物（目录／脚本／技能／配置／联接），不找文档、只看是否存在并能跑。行为约定类（结论先行、报告如实说限制、判断三层校验、本质优先、表达四关等）不在核验范围，它们靠我执行、无实物。
+- 能跑（12）：收件箱四桶与台账目录、Obsidian 落点配置、凭证库 `secrets.ps1 list`（3 条含 deepseek-current）、抖音 `dy_vid.py --help`、flomo `flomo_write.py --help`、`distill` 等 4 个技能、备份脚本（本轮已修推送）、`find-skills`。
+- 有条件（6）：技能统一管理（四份实体目录、非联接，`link-skills.ps1` 缺）、飞书妙记（技能与 `raw/40_会议录音/飞书妙记` 都缺）、群回复与音频发群（未接群与 bot 凭证）、录音转写（Whisper 未装）、未来计划提醒（无 .ics 脚本）、gh 未登录。
+- 缺件（10）：**8 个脚本全缺**（`link-skills.ps1`、`weread_sync.py`、`md2docx_legal.py`、`transcript_md2pdf.py`、`channel/{batch_gate,unanswered_guard,wechat_watchdog}.py`、`ai-video/precheck.py`，全盘搜索无同名文件）；**执行层 .mdc 只有 1 条**（`methodology-solidify.mdc`），第 4 节登记的 24＋条落点在库内 `.workbuddy/rules` 根本不存在；**6 个技能缺**（飞书妙记自动同步、workbuddy-local-office-edit/docx/sheetagent/pdf、marketplace-skill-installer）；`raw/93_AI短剧/` 落盘目录未建；微信通道 5 条（36–40）在本机属平台差异、不适用。
+- 关键判断（写清免得下次再误读）：本机**没有消费 .mdc 的运行时**，所谓"执行层"真正生效的是 `CLAUDE.md`＋`AGENTS.md`；.mdc 只在源库（雨不停 WorkBuddy）有效。所以第 4 节表格的落点列应当读作"源库规则名"，不是"本机已生效"。
+- 本轮顺手修的前提：Python 3.12.10 原是裸装（docx/openpyxl/pptx/requests/Pillow/PyMuPDF/lxml 全缺，等于一切 .py 工具都跑不了），已 `pip install` 七个库并复核 7/7 OK。
+- 未擅自做的三件（已列 8.5 待拍板）：①8 个脚本分三批重建；②24 条 .mdc 不重建、改为把硬约束集中进 CLAUDE.md；③四份技能目录是否重建联接。
+- 备份：已跑 backup.sh，远端同步。
