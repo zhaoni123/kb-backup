@@ -29,8 +29,9 @@
    bash "D:/赵妮知识库/_backup/backup.sh" "简述本次改动"
    ```
    脚本幂等（无变更输出 `NO_CHANGES`）、自动从注册表读代理、失败不虚报并下次补推；另有**每小时计划任务兜底**（2026-11-30 15:52 建，`FREQ=HOURLY;INTERVAL=1`，id `c4e31c82…`）。备份范围＝`CLAUDE.md`＋`AGENTS.md`＋`WIKI-SCHEMA.md`＋`wiki/*.md`＋`_backup/rules/*.mdc`＋`.gitignore`（共 483 文件）；`raw/` 与 `_agent-tools/` 不入库。
-   - **知识库与技能库分仓**：知识库根目录 `git init -b main`（user=`赵妮 <737112720@qq.com>`），origin **未绑定**——须另建独立的知识库私有仓（wiki 含职务侵占案敏感内容，不得混入 skills-backup），绑定后每小时任务才能真正推送；在此之前脚本只做本地提交、如实记录未推送。
-   - 技能库 `raw/70_工具技能/` 的 origin 是另一个仓 `zhaoni123/-skills-backup.git`，两者互不混用。
+   - **知识库与技能库分仓（2026-11-30 16:07 全部打通）**：知识库根目录 `git init -b main`，user=`赵妮 <737112720@qq.com>`，origin=`https://github.com/zhaoni123/kb-backup.git`（独立私有仓，已验证推送成功，远端 main 与本地一致）。**不得混入技能仓**——wiki 含职务侵占案敏感内容。
+   - 技能库 `raw/70_工具技能/` 的 origin 是另一个仓 `zhaoni123/-skills-backup.git`，两者互不混用（技能仓推送仍待 PAT 认证＋代理链路）。
+   - 代理读取：脚本优先用环境变量 `https_proxy`（本机 reg.exe 被安全策略拦截，注册表读取不可靠）。
 
 ---
 

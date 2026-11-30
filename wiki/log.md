@@ -4198,6 +4198,13 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 安全：赵妮两次明文发出 GitHub 账户密码，已多次提醒改密；PAT 不入库、不写对话外。
 - **首次基线提交 `db2c380`**（483 文件，raw 零混入）已本地落地。脚本试跑时发现 `reg.exe` 被本机安全策略黑名单拦截（`PROGRAM BLOCKED BY SECURITY POLICY`），故注册表代理读取失效——与雨不停库 2026-11-24 14:45 记录的同类坑。本地提交不受影响；将来绑 origin 后 push 如需代理，须改用环境变量或让用户放行 reg.exe，不能靠脚本自动读注册表。
 
+## [2026-11-30 16:07] setup | 知识库私有仓 kb-backup 绑定并跑通推送 | 影响页面：CLAUDE.md(二.8)、wiki/notes/技能目录.md、_backup/backup.sh、automation c4e31c82
+- 用户交来独立知识库私有仓 `https://github.com/zhaoni123/kb-backup`（验证 HTTP 200，与技能仓 zhaoni123/-skills-backup 分开，符合雨不停"知识库/技能库分仓"规则，避免 wiki 敏感内容混入技能仓）。
+- **绑定 origin 并推送基线成功**：`git remote add origin https://github.com/zhaoni123/kb-backup.git`；`git push -u origin main` 后 `git ls-remote` 确认远端 main=`db2c380`（首次 push 命令因连接收尾超时报 124，但远端已收到，属误报）。
+- 规则变更提交 `30088c3`（CLAUDE.md/技能目录/log 等 19 文件）首次推失败：脚本在 reg.exe 被拦截后把环境代理清成空，反而阻断了可用的 `https_proxy=127.0.0.1:58197`。**修复 `_backup/backup.sh`**：优先保留已有 `https_proxy`/`HTTPS_PROXY`，reg.exe 仅作补充（reg 被拦截时不再清空环境代理）。用环境代理直推成功，远端 main=`30088c3`＝本地 HEAD，全链路打通。
+- automation「赵妮知识库-GitHub备份兜底（每小时）」prompt 同步更新：origin 已绑定 kb-backup、代理优先环境变量、保留"失败不虚报下次补推"与禁推他人仓约束。CLAUDE.md 二.8 与技能目录 git 段的"origin 未绑定"表述一并改正。
+- 当前状态：知识库=本地干净、远端同步；技能库=origin 已绑本人仓但推送仍待 PAT 认证＋代理链路。两仓分离，均不含凭证明文。
+
 
 ## [2026-11-30 15:10] ingest | 《高性价比人生指南》34 章 772 条入库（总览＋四主题＋条目索引） | 影响：topics/高性价比人生指南-总览（新建）、-健康与安全／-钱与时间／-法律与风险／-家庭与人生（新建）、notes/高性价比人生指南-条目索引（新建）、index.md（新增 6 行）、raw/50_内容素材（补入 104 文件）
 - 用户指向 `raw/50_内容素材` 要求 ingest；实测该目录当时只有 `_说明.md`，wiki 里却有 73 个指向它的 source 路径。源在 WPS 云盘 `雨不停知识库/raw/50_内容素材`（104 文件／27.7 MB），按收件箱规则先复制到 `00_收件箱/文件/`，校验后并入 `raw/50_内容素材`，收件箱已清空。
