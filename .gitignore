@@ -26,3 +26,4 @@ _agent-tools/
 .claudian/
 *.crdownload
 *.tmp
+_backup/hourly.log
