@@ -4288,3 +4288,11 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 已开 50 余项 scope：消息发送（send_as_bot／multi_users／update／recall）、消息读取（readonly／p2p／group_at）、群管理、docx 读写与评论、wiki 节点、云空间元数据、通讯录基础、卡片、机器人菜单与 Slash Command。**未开** minutes／sheets／calendar。
 - 更正上一条的假设：不是“未配机器人、未发版”，而是**已发版的机器人**；但仍**未订阅 `im.message.receive_v1`**，普通用户消息不会推送给它，要“发链接就入库”必须补这条事件。
 - 页面改名：`飞书应用-赵妮的飞书应用` → `飞书应用-赵妮的智能助手`（旧页删除）；log 历史行按红线保留旧名不改。
+
+## [2026-11-30 16:46] 开通 | 赵妮飞书应用接入本机 lark-cli | 影响：entities/飞书应用-赵妮的智能助手.md、C:/Users/妮/.lark-cli/config.json（库外）
+- 用户 16:38 发来 App ID `cli_ab878f3dd7b89ce4`，与 16:27 那条 32 位密钥配对。另起会话已验真（`code=0`），本轮完成**本机通道落地**：
+- 安装 `lark-cli` v1.0.100（`npm install -g @larksuite/cli`）；发起过设备码授权（链接 `APD7-N377`），因凭证直调已通而中止轮询，未产生授权结果。
+- 从加密库 `feishu-zhaoni-20261130` 读密钥，经 **stdin** 喂给 `lark-cli config init --app-id … --app-secret-stdin --brand feishu`（密钥不进命令行参数、不进日志、不落库）；`config show` 确认 appId/brand 正确，配置写在本机库外 `C:/Users/妮/.lark-cli/config.json`。
+- 实测 `lark-cli im +chat-list --as bot` 返回 `ok:true`，token 有效、API 通道打通；bot 当前不在任何群（chats 为空属正常）。
+- 安全：三个临时脚本（`_verify-feishu.py`／`_configure-lark.py`／`_inspect-fields.ps1`）用完即删，加密库目录无明文残留。
+- 页面补登 CLI 配置状态＋实测结果，待办勾掉「凭证验真／CLI 配置」两项；**开通边界**：能发消息，未订阅 `im.message.receive_v1` 故收不到普通消息，妙记 scope 未开。
