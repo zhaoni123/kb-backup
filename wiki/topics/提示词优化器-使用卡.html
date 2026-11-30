@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>提示词优化器 · 使用卡</title>
+<style>
+  @page { size: A4; margin: 10mm 11mm 9mm; }
+  * { box-sizing: border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; color:#22252a; margin:0;
+         font-size:9.4pt; line-height:1.44; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .hd { border-bottom:3px solid #1d4ed8; padding-bottom:2mm; margin-bottom:2.6mm; }
+  .hd h1 { font-size:17.5pt; margin:0 0 .8mm; letter-spacing:.3px; }
+  .hd .sub { font-size:8.6pt; color:#505763; }
+  .hd .sub b { color:#1d4ed8; }
+  h2 { font-size:10.6pt; margin:2.4mm 0 1.2mm; padding-left:2.2mm; border-left:3px solid #1d4ed8; }
+  h2 span { font-weight:400; font-size:8.2pt; color:#7b8290; margin-left:2mm; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:1.6mm; }
+  th, td { border:1px solid #d3d8e0; padding:1.15mm 1.5mm; font-size:8.7pt; vertical-align:top; word-break:break-all; }
+  th { background:#eef2fb; font-weight:600; text-align:left; }
+  td.k { font-weight:600; color:#1d4ed8; word-break:keep-all; }
+  .two { display:flex; gap:5mm; }
+  .two > div { flex:1; }
+  ol, ul { margin:0 0 1.4mm; padding-left:4.6mm; }
+  li { margin-bottom:.85mm; }
+  code { background:#f1f3f6; padding:0 .8mm; border-radius:.8mm; font-size:8.5pt; font-family:Consolas,monospace; }
+  .box { border:1px solid #d3d8e0; border-radius:1.4mm; padding:2.2mm 2.8mm; background:#fafbfd; }
+  .box.warn { background:#fff8f5; border-color:#f0c9b8; }
+  .box b { color:#b42318; }
+  .ft { margin-top:2.2mm; padding-top:1.2mm; border-top:1px solid #e3e7ee; font-size:7.6pt; color:#8b929e; }
+</style></head><body>
+
+<div class="hd">
+  <h1>提示词优化器 Prompt Optimizer · 使用卡</h1>
+  <div class="sub">把大白话改成结构化提示词 ｜ v2.16.2 ｜ 本机已装 · 桌面版（无跨域限制）｜ 开源 AGPL-3.0</div>
+</div>
+
+<h2>一、打开与首次配置 <span>只配一次，约 1 分钟</span></h2>
+<div class="two">
+  <div class="box">
+    <b>桌面启动器</b>：双击桌面「<code>提示词优化器.bat</code>」<br>
+    <b>主程序</b>：<code>D:\Tools\PromptOptimizer\PromptOptimizer.exe</code><br>
+    <b>密钥便签</b>：同一文件夹下「<code>我的API密钥.txt</code>」——本地文件，别外传<br>
+    <b>体积</b>：解压后约 447MB（zip 170MB 可删）
+  </div>
+  <div>
+    <ol>
+      <li>首次双击可能弹「未知发布者」→ 更多信息 → 仍要运行</li>
+      <li>右上角 <b>⚙ 设置</b> → <b>模型管理</b> → 点 <b>DeepSeek</b> → 粘贴 Key → 保存</li>
+      <li>主界面「优化模型」选 <b>DeepSeek · deepseek-flash</b></li>
+      <li>「测试模型」也设成同一个，否则对比测试跑不起来</li>
+      <li>点一次「分析」，能出结果就是通了</li>
+    </ol>
+  </div>
+</div>
+
+<h2>二、六个模式，点哪个 <span>选错模式＝白优化</span></h2>
+<table>
+  <tr><th style="width:26mm">模式</th><th style="width:62mm">在解决什么</th><th>什么时候用</th></tr>
+  <tr><td class="k">基础</td><td>单条提示词改写法</td><td>想到一句需求想写专业 → <b>日常九成用这个</b></td></tr>
+  <tr><td class="k">上下文</td><td>变量、多轮、工具调用</td><td>提示词要套模板批量产（如一次出十条片子脚本）</td></tr>
+  <tr><td class="k">图像</td><td>文生图 / 图生图提示词</td><td>即梦、Seedream 出片前先把词练好，省积分</td></tr>
+  <tr><td class="k">竞技场</td><td>原版 vs 优化版同题对打</td><td>判断「改完到底有没有更好」——这步别省</td></tr>
+  <tr><td class="k">系统提示词</td><td>定身份、规则、输出格式</td><td>做角色：审稿人、文案、家教、入库编辑</td></tr>
+  <tr><td class="k">用户提示词</td><td>优化你这一句发问</td><td>问得模糊，答案就飘</td></tr>
+</table>
+
+<h2>三、日常四步 <span>照这个顺序，不会越改越糊</span></h2>
+<table>
+  <tr><th style="width:20mm">第几步</th><th style="width:36mm">做什么</th><th>要点</th></tr>
+  <tr><td class="k">① 写粗稿</td><td>把想法直接敲进去</td><td>越白越好，别先自己润色——<b>写得越粗，优化收益越大</b></td></tr>
+  <tr><td class="k">② 选模式</td><td>单条用「基础」，批量套用切「上下文」</td><td>图像类先切「图像」</td></tr>
+  <tr><td class="k">③ 点优化</td><td>看右栏「原文 / 预览」对比</td><td>不满意再迭代一轮，<b>最多两轮</b>；第三轮起模型在优化自己，不是在优化你的意图</td></tr>
+  <tr><td class="k">④ 去竞技场</td><td>原版和优化版打同一题</td><td><b>看不出差别＝没优化好</b>，回①重写，不要继续润色</td></tr>
+</table>
+
+<h2>四、三个现成用法</h2>
+<div class="two">
+  <div class="box">
+    <b>出片</b>：把分镜卡里 S1 的画面描述贴进「图像」模式，补一句「15 秒竖屏第一镜，无对白，靠字幕说话」→ 优化完贴进即梦。先在文本上试错，比在积分上试错便宜。
+  </div>
+  <div class="box">
+    <b>入库</b>：系统提示词模式存一条模板——「读一段口播，输出三行：主张的本质是什么／依据是什么（没有写无）／可操作动作是什么。不许写『要用心』这类空话」。
+  </div>
+  <div class="box">
+    <b>谈判</b>：基础模式——「我要写一段给本地店主讲的话，让他愿意花五分钟跟我算一次账。他 45 岁，开生鲜店，怕被套路」。优化后会补上受众、语气、禁忌、结构。
+  </div>
+</div>
+
+<h2>五、四条坑 <span>踩过一次就够</span></h2>
+<div class="box warn">
+  <ul>
+    <li><b>不代替判断</b>：它只改说法，不改事实。金额、政策口径、法律表述，优化前核实、优化后照旧核实。</li>
+    <li><b>长不等于好</b>：优化后字数翻三倍是常态，八成是废话填充。只看一条——同一道题答案是否更贴你想要的。</li>
+    <li><b>桌面版才接得上国内 API</b>：网页版（在线版、Docker）受浏览器跨域限制，火山、NVIDIA 这类严格策略的接口接不上。别在网页版耗时间。</li>
+    <li><b>密钥只留本地</b>：<code>我的API密钥.txt</code> 不传群、不进库、不截图。要换 key 改 App 设置。</li>
+  </ul>
+</div>
+
+<div class="ft">升级：GitHub releases 下载 win-x64.zip（直连约 150KB/s，加 <code>ghfast.top/</code> 前缀约 3.4MB/s），解压覆盖 <code>D:\Tools\PromptOptimizer\</code>；App 配置存在 <code>%APPDATA%</code>，覆盖程序不影响。</div>
+
+</body></html>

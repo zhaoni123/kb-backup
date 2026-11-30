@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>蒲公英异地组网 · 一页操作卡</title>
+<style>
+  @page { size: A4; margin: 10mm 11mm 9mm; }
+  * { box-sizing: border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; color:#23262b; margin:0;
+         font-size:8.9pt; line-height:1.36; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .hd { border-bottom:3px solid #16697a; padding-bottom:1.8mm; margin-bottom:2.4mm; }
+  .hd h1 { font-size:17.5pt; margin:0 0 .8mm; letter-spacing:.3pt; }
+  .hd .s { font-size:8.8pt; color:#4a515e; }
+  .hd .s b { color:#b42318; }
+  h2 { font-size:10.2pt; margin:1.9mm 0 1mm; color:#16697a; }
+  h2 span { font-weight:400; font-size:8.2pt; color:#8b929e; margin-left:2mm; }
+  table { width:100%; border-collapse:collapse; margin-bottom:1.4mm; }
+  th, td { border:1px solid #d2d7de; padding:.62mm 1.2mm; font-size:8.3pt; vertical-align:top; }
+  th { background:#eef4f5; font-weight:600; text-align:left; }
+  td.n { width:7mm; text-align:center; color:#16697a; font-weight:600; }
+  td.k { width:29mm; font-weight:600; }
+  .two { display:flex; gap:4.4mm; }
+  .two > div { flex:1; }
+  .box { border:1px solid #d2d7de; border-left:3px solid #16697a; border-radius:1.2mm; padding:1.3mm 2.2mm; background:#fafcfc; }
+  .box.warn { border-left-color:#b42318; background:#fdf7f7; }
+  .box b { color:#16697a; }
+  .box.warn b { color:#b42318; }
+  ul { margin:.6mm 0 0; padding-left:4.4mm; }
+  li { margin-bottom:.45mm; }
+  .tag { display:inline-block; background:#16697a; color:#fff; font-size:7.6pt; padding:.2mm 1.6mm; border-radius:1mm; margin-right:1.2mm; }
+  .tag.g { background:#b42318; }
+  code { background:#f0f2f5; padding:0 .8mm; border-radius:.8mm; font-size:8.2pt; font-family:Consolas,monospace; }
+  .ft { margin-top:1.2mm; padding-top:.8mm; border-top:1px solid #e4e7ed; font-size:7.1pt; color:#8b929e; line-height:1.36; }
+</style></head><body>
+
+<div class="hd">
+  <h1>蒲公英异地组网 · 一页操作卡</h1>
+  <div class="s">让几台异地电脑像在一个办公室 · 不要公网 IP · 不要端口映射　｜　免费版 <b>3 个成员</b>、转发 <b>2Mbps</b>、虚拟 IP <b>会变</b></div>
+</div>
+
+<h2>① 先对号：你要的是「一台电脑」还是一个「网站」？</h2>
+<table>
+  <tr><th style="width:96mm">你的需求</th><th style="width:30mm">该用什么</th><th>这个工具合适吗</th></tr>
+  <tr><td>在外面打开家里／办公室那台电脑里的文件夹，改完存回去</td><td>异地组网</td><td>✅ 正解</td></tr>
+  <tr><td>远程桌面操作公司那台机器</td><td>组网 + 系统远程桌面</td><td>✅ 常用组合</td></tr>
+  <tr><td>把某个服务变成公网网址给客户打开</td><td>内网穿透／发布部署</td><td>❌ 不是干这个的</td></tr>
+  <tr><td>几个人之间传几个文件</td><td>网盘／微信</td><td>❌ 大炮打蚊子</td></tr>
+  <tr><td>几百 G 素材同步到另一台机器</td><td>移动硬盘／同步盘</td><td>❌ 2Mbps 转发会卡死</td></tr>
+</table>
+
+<h2>② 两种模式只选一次（建好后不好改）</h2>
+<div class="two">
+  <div>
+    <table>
+      <tr><th style="width:24mm">对比</th><th>对等网络 ← 默认选它</th><th>集散网络</th></tr>
+      <tr><td class="k">谁访问谁</td><td>各成员<b>互相都能访问</b></td><td>分支<b>只能访问中心</b>，分支间隔离</td></tr>
+      <tr><td class="k">官方场景</td><td>个人私有云、小团队协作、文件共享</td><td>视频监控、企业办公、分支连锁</td></tr>
+      <tr><td class="k">何时选它</td><td>2–3 台自己的机器／和同事互看文件</td><td>一台当文件主机，其余只来取</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>③ 七步（第 5、6 步视频跳过了，但少一步都不通）</h2>
+<table>
+  <tr><th class="n">#</th><th style="width:62mm">做什么</th><th style="width:38mm">在哪</th><th>卡住的信号</th></tr>
+  <tr><td class="n">1</td><td>注册贝锐账号，下载客户端</td><td>pgy.oray.com</td><td>下载页分「客户端／硬件」，别下错</td></tr>
+  <tr><td class="n">2</td><td>管理后台 → 创建网络 → 起个认得出的名字</td><td>云管理平台</td><td>名字建议带用途，如 <code>家-办公</code></td></tr>
+  <tr><td class="n">3</td><td>选组网方式：<b>对等网络</b></td><td>创建向导第 2 步</td><td>第三档「自定义」是商业版，灰的</td></tr>
+  <tr><td class="n">4</td><td>成员列表 → 添加新成员：逐台备注名 + 设密码</td><td>网络详情页</td><td>密码 6–16 位，字母数字符号至少两种</td></tr>
+  <tr><td class="n">5</td><td><b>每台电脑装客户端，用该成员账号密码登录</b></td><td>各台机器</td><td>视频跳过这步，没它前面全白做</td></tr>
+  <tr><td class="n">6</td><td><b>防火墙放行蒲公英</b>（或临时关闭测试）</td><td>Windows 防火墙→允许应用</td><td>装完 ping 不通，八成在这里</td></tr>
+  <tr><td class="n">7</td><td>「此电脑」地址栏敲 <code>\\虚拟IP\共享名</code></td><td>资源管理器</td><td>提示无权限 → 被访问那台没开共享</td></tr>
+</table>
+<div class="box" style="margin-bottom:1.2mm"><b>第 7 步之前，被访问那台要先做两件事</b>：把文件夹设成共享（右键→属性→共享→高级共享→勾「共享此文件夹」）；给系统账号设密码（Windows 默认禁止空密码账户远程访问共享）。</div>
+
+<h2>④ 六个坑 <span>视频全没讲，但一定会遇到</span></h2>
+<div class="two">
+  <div>
+    <div class="box warn"><b>1　免费版只有 3 个成员</b><br>含硬件和软件，每账号 1 个网络。总部+2 分支或 1 主机+2 客户端就到顶，第 4 台要升商业版。</div>
+    <div class="box warn" style="margin-top:1.2mm"><b>2　虚拟 IP 会变（最实际的一条）</b><br>官方 FAQ：软件成员每次登录可能拿到不同 IP，付费才能绑固定。<br>→ 对策：用 <code>\\计算机名\共享名</code>，别记 IP。</div>
+    <div class="box warn" style="margin-top:1.2mm"><b>3　带宽是分流的</b><br>P2P 直连<b>不限速</b>；打不通落中继，免费转发 <b>2Mbps/节点</b>（≈250KB/s）。<br>→ 要传的文件常超 100MB，就别用免费版干这事。</div>
+  </div>
+  <div>
+    <div class="box warn"><b>4　两地网段不能冲突</b><br>两边都是 <code>192.168.1.x</code> 会出现「连上但访问不了」。建网前先看一眼，冲突就改一边。</div>
+    <div class="box warn" style="margin-top:1.2mm"><b>5　它不是内网穿透</b><br>解决的是「设备进同一个虚拟局域网」，不是「把服务暴露到公网」。两件事，别混。</div>
+    <div class="box warn" style="margin-top:1.2mm"><b>6　手机端有限制</b><br>APP 不能直接读路由器上的 U 盘，要组网后手动加 Samba 共享。</div>
+  </div>
+</div>
+
+<h2>⑤ 安全：一句话 + 四条</h2>
+<div class="box"><b>组网＝把你几台机器的门用同一把钥匙串起来。</b>　① 每台成员<b>单独设密码</b>，别全用一个、更别跟贝锐账号密码一样；② 账号密码＝进你所有设备的通行证，<b>不发微信、不写便签</b>；③ <b>涉密机器不进组网</b>（法律卷宗／身份证扫描件／财务原始凭证所在的电脑）；④ 机器送修、转手、卖掉——先在后台<b>删掉该成员</b>，不是只卸载客户端。</div>
+
+<div class="ft">
+  来源：抖音「猴哥爱玩电脑」77 秒教程（2026-11-25 入库）＋ 贝锐官网／客服中心公开文档校正（免费 3 成员、2Mbps 转发、虚拟 IP 不固定、Linux 原生支持）。<br>
+  全套判断与待办见 <code>wiki/topics/蒲公英异地组网-部署与使用.md</code>；原件与 ASR 见 <code>raw/70_工具技能/蒲公英异地组网/</code>。　本卡为操作备忘，不含任何账号凭据。
+</div>
+</body></html>

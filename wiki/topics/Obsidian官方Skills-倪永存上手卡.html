@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Obsidian 官方 Skills · 倪永存上手卡</title>
+<style>
+  @page { size: A4; margin: 9mm 10mm 8mm; }
+  * { box-sizing: border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; color:#22252a; margin:0;
+         font-size:9.1pt; line-height:1.4; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .hd { border-bottom:3px solid #6d28d9; padding-bottom:1.8mm; margin-bottom:2.2mm; }
+  .hd h1 { font-size:16.5pt; margin:0 0 .7mm; letter-spacing:.2px; }
+  .hd .sub { font-size:8.4pt; color:#505763; }
+  h2 { font-size:10.2pt; margin:2.1mm 0 1mm; padding-left:2mm; border-left:3px solid #6d28d9; }
+  h2 span { font-weight:400; font-size:8pt; color:#7b8290; margin-left:2mm; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:1.4mm; }
+  th, td { border:1px solid #d8d3e3; padding:1.05mm 1.4mm; font-size:8.4pt; vertical-align:top; word-break:break-all; }
+  th { background:#f2eefb; font-weight:600; text-align:left; }
+  td.k { font-weight:600; color:#6d28d9; word-break:keep-all; }
+  .key { border:1px solid #c9b8ea; border-radius:1.3mm; padding:2mm 2.6mm; background:#faf8ff; margin-bottom:1.8mm; }
+  .key b { color:#5b21b6; }
+  ol, ul { margin:0 0 1.2mm; padding-left:4.4mm; }
+  li { margin-bottom:.6mm; }
+  code { background:#f1eef8; padding:0 .7mm; border-radius:.7mm; font-size:8.2pt; font-family:Consolas,monospace; }
+  .two { display:flex; gap:4.5mm; }
+  .two > div { flex:1; }
+  .box { border:1px solid #d8d3e3; border-radius:1.2mm; padding:1.8mm 2.4mm; background:#fcfbfe; }
+  .warn { background:#fff8f5; border-color:#f0c9b8; }
+  .warn b { color:#b42318; }
+  .ft { margin-top:1.8mm; padding-top:1mm; border-top:1px solid #e3e0ea; font-size:7.4pt; color:#8b929e; }
+</style></head><body>
+
+<div class="hd">
+  <h1>Obsidian 官方 Skills · 倪永存上手卡</h1>
+  <div class="sub">一句话版本 ｜ 2026-11-25 ｜ 官方仓库 obsidianmd/obsidian-skills（53,692★）｜ 本机已装好、已实测</div>
+</div>
+
+<div class="key">
+  <b>先别急：你其实已经在用了。</b>你发来的每一条链接、每一句「入库」「查一下知识库」「发飞书群」，都是在这个助理对话里说的——Skills 一直由我在背后调用，<b>你不必另外学一个软件</b>。<br>
+  <b>最重要的一句：它不是 Obsidian 插件。</b>在 Obsidian 里翻设置、找插件、点命令面板都找不到它——它是<b>装在 AI 助手那一侧、给 AI 看的说明书</b>。所以「怎么调用」＝<b>就在这个对话里说一句人话</b>，我自动判断用哪个技能。不用记技能名、敲命令、点按钮。
+</div>
+
+<h2>一、在这台电脑上用（最省事，什么都不用装） <span>三步</span></h2>
+<div class="two">
+  <div class="box">
+    <ol>
+      <li>确认 <b>Obsidian 桌面端开着</b>（它关着，第一条命令也会把它拉起来）</li>
+      <li>打开助理对话（<b>就是你现在发消息这个窗口</b>）</li>
+      <li>把需求说成一句话，照抄右边六句之一即可</li>
+    </ol>
+  </div>
+  <div>
+    <table>
+      <tr><th style="width:12mm">用途</th><th>直接照抄这句</th></tr>
+      <tr><td class="k">找东西</td><td>在知识库里搜「债权申报」，把相关页列给我</td></tr>
+      <tr><td class="k">看某页</td><td>把《想听清单》打开给我看</td></tr>
+      <tr><td class="k">做台账</td><td>把错题本做成可筛选的 Bases 表</td></tr>
+      <tr><td class="k">画地图</td><td>把执行层总图生成一张 Canvas 白板</td></tr>
+      <tr><td class="k">存网页</td><td>把这篇文章抓成干净 Markdown 存进收件箱</td></tr>
+      <tr><td class="k">出周报</td><td>用这份数据生成这周的周报卡片</td></tr>
+    </table>
+  </div>
+</div>
+<div class="box" style="margin-top:.4mm">想指定通道，句首加一句即可：「<b>用 Obsidian CLI</b> 搜……」「<b>用 Bases 技能</b> 做……」。技能名不用背，说清要什么结果最要紧。</div>
+
+<h2>二、Obsidian 里唯一要动的一处 <span>只为 CLI 技能；换电脑才需要做，本机已完成</span></h2>
+<table>
+  <tr><th style="width:14mm">步</th><th>操作（官方路径）</th><th style="width:52mm">本机状态</th></tr>
+  <tr><td class="k">1</td><td>确认 Obsidian 安装程序 ≥ <b>1.12.7</b></td><td>实测 <b>1.15.1</b>，已满足</td></tr>
+  <tr><td class="k">2</td><td><b>设置 → 常规 → 启用「命令行界面」</b></td><td>已启用</td></tr>
+  <tr><td class="k">3</td><td>按弹窗提示<b>注册 CLI</b>（加进 PATH）→ 重启终端</td><td>已注册，<code>D:\Obsidian\Obsidian.com</code></td></tr>
+  <tr><td class="k">4</td><td>保持桌面端开着；终端跑 <code>obsidian help</code> 有输出即成功</td><td>已实测：搜「想听清单」命中 3 页</td></tr>
+</table>
+
+<h2>三、换台电脑或换个 AI 助手怎么办 <span>各平台官方入口，装完同样是「说人话」</span></h2>
+<table>
+  <tr><th style="width:34mm">你换用的</th><th>怎么装</th></tr>
+  <tr><td class="k">ChatGPT / Codex</td><td>插件目录里添加「Obsidian」</td></tr>
+  <tr><td class="k">Cursor</td><td>Cursor Marketplace 安装「Obsidian」</td></tr>
+  <tr><td class="k">Grok Bot</td><td>打开「Obsidian for Grok Bot」→ Add to Grok Bot</td></tr>
+  <tr><td class="k">Claude Code</td><td><code>claude plugin marketplace add obsidianmd/obsidian-skills</code> → <code>claude plugin install obsidian@obsidian-skills</code></td></tr>
+  <tr><td class="k">其他 agent</td><td><code>npx skills add https://github.com/obsidianmd/obsidian-skills</code>，会问装到哪个助手</td></tr>
+</table>
+
+<div class="box warn"><b>三条别踩：</b>①「不开桌面端也能同步」那条要<b>付费 Obsidian Sync 订阅</b>，没订阅用不上；② AI 读过的笔记会进入对话上下文，<b>法律卷宗、孩子学习原件别让它随便写</b>；③ 你哪天只想自己在 Obsidian 里翻笔记、不通过 AI 助手，那就跟这套 Skills 无关，普通用法照旧、不受影响。</div>
+
+<div class="ft">《Obsidian官方Skills-安装与使用》页内有七项技能 × 知识库用途对照表与完整步骤 ｜ 官方文档：obsidian.md/help/skills、obsidian.md/zh/help/cli ｜ 雨不停知识库 · 2026-11-25</div>
+</body></html>

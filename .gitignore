@@ -1,0 +1,26 @@
+# 赵妮知识库 · git 备份范围白名单（雨不停规则）
+# 只备份核心规则 + wiki 维基 + 备份规则；raw/ 与工具目录不入库
+
+# 默认全部忽略
+/*
+
+# 放行需要备份的内容
+!/CLAUDE.md
+!/AGENTS.md
+!/WIKI-SCHEMA.md
+!/wiki/
+!/wiki/**
+!/_backup/
+!/_backup/rules/
+!/_backup/rules/**
+!/_backup/backup.sh
+!/.gitignore
+
+# 明确排除（即使上面误放行也不入库）
+raw/
+_agent-tools/
+.workbuddy/
+.obsidian/
+.claudian/
+*.crdownload
+*.tmp
