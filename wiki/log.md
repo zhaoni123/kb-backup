@@ -4263,3 +4263,11 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 类型未说明：可能是 app_secret／verification_token／encrypt_key 三者之一，状态记「待用」，确认前不拿去调接口。
 - 索引两处补登：库外 `_agent-tools/secrets/索引.md`、库内 [[敏感凭证索引]]（只写掩码与长度）。
 - 安全提醒：该密钥已在对话中出现过明文；若属生产凭证，建议用完后到飞书开放平台轮换一次。
+
+
+## [2026-11-30 16:42] 凭证 | 赵妮飞书应用验真并补登 App ID（Secret 在加密库） | 影响：entities/飞书应用-赵妮的飞书应用（新建）、notes/敏感凭证索引、concepts/飞书推送通道、index.md、raw/80_日常杂项（截图＋提取）
+- 用户 16:39 发来飞书开放平台「创建成功」页截图：App ID `cli_ab878f3dd7b89ce4`，App Secret 显示 32 个 `*`；据此确认 16:27 提供的密钥即该应用的 App Secret。
+- 验真：16:40 `POST /open-apis/auth/v3/tenant_access_token/internal` 返回 `code=0`、`expire=7199`；token 不落盘、不写入任何页面。
+- 加密库条目 `feishu-zhaoni-20261130` 更新：`type=app_secret`、`app_id=cli_ab878f3dd7b89ce4`、状态「在用（已验真）」；取用 `secrets.ps1 copy feishu-zhaoni-20261130`。
+- 截图与提取件从 `00_收件箱/截图/` 移入 `raw/80_日常杂项/`；新建实体页；[[敏感凭证索引]]、[[飞书推送通道]] 补指针；全局 index 加一行。
+- 待确认：应用具体用途、是否加机器人能力、scope、版本发布与可用范围；与「雨不停的飞书 CLI」的取舍。
