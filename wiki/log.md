@@ -4256,3 +4256,10 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
   2. **注册表残留死代理**：`ProxyEnable=0`（系统代理关闭）但 `ProxyServer` 仍留着 `127.0.0.1:58309`，脚本无条件采信并 export `https_proxy` → 直连本可成功，反被导去死端口（`Failed to connect to github.com:443 over proxy 127.0.0.1`）。已修：先读 `ProxyEnable`，非 `0x1` 直接 return，不设代理。
 - 修复后实测三连：`20d06c3`、`7ed42f6` 两次提交均"推送成功"，`ls-remote origin main` 与本地 HEAD 一致；再跑一次输出 `NO_CHANGES`（幂等正常）。
 - 教训（写进方法库用）：备份脚本不能"失败静默"——本次两个故障都被 `2>/dev/null` 与 `exit 0` 掩盖了 30 分钟。今后改 backup.sh 必须保留可见报错，且收尾核对**远端 SHA**，不能只看脚本输出。
+
+## [2026-11-30 16:35] 凭证 | 录入赵妮飞书密钥（加密库，wiki 脱敏） | 影响：_agent-tools/secrets/索引.md、wiki/notes/敏感凭证索引.md
+- 用户 16:27 对话提供「赵妮飞书密钥」（32 位，掩码 `tk3y****jc8k`），要求保存。
+- 写入 `_agent-tools/secrets/entries/feishu-zhaoni-20261130.enc`（DPAPI，仅本机本账户可解），回读校验 match=true；明文只存在加密库，wiki／日志不写值。
+- 类型未说明：可能是 app_secret／verification_token／encrypt_key 三者之一，状态记「待用」，确认前不拿去调接口。
+- 索引两处补登：库外 `_agent-tools/secrets/索引.md`、库内 [[敏感凭证索引]]（只写掩码与长度）。
+- 安全提醒：该密钥已在对话中出现过明文；若属生产凭证，建议用完后到飞书开放平台轮换一次。
