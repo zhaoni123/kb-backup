@@ -24,7 +24,13 @@ set_proxy() {
   if [ -n "${https_proxy:-}" ] || [ -n "${HTTPS_PROXY:-}" ]; then
     return 0
   fi
-  proxy=$(reg query "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings" 2>/dev/null \
+  # 2026-11-30 修：系统代理开关关闭时（ProxyEnable=0），注册表里常残留着已失效的 ProxyServer
+  # （本机实测残留 127.0.0.1:58309，导致直连本可成功却被导去死代理）。故先看开关再用。
+  enable=$(reg query "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings" /v ProxyEnable 2>/dev/null | grep -i ProxyEnable | awk '{print $NF}')
+  if [ "${enable:-}" != "0x1" ]; then
+    return 0
+  fi
+  proxy=$(reg query "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings" /v ProxyServer 2>/dev/null \
     | grep -i ProxyServer | awk '{print $NF}')
   if [ -n "$proxy" ]; then
     export http_proxy="http://$proxy" https_proxy="http://$proxy"
