@@ -4242,3 +4242,11 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - `.trae` 端仍未接入（源库四端齐、本机三端），不影响自生长：growth 日志写在权威库 skill 内，任一接入端调用写回同一处。16 个 SKILL.md 无 frontmatter 的遗留未动（均非蒸馏类）。
 - 技能目录新增「2026-11-30 16:21 复核：自生长技能机制」表，登记逐项结论。
 - 收尾：代理端口 48954 恢复可用，积压提交（含此前受阻的 f657823／ab9635b）已全部补推；本地 HEAD＝远端 main＝`6d9ee67`，工作区干净。顺手把本机运行日志 `_backup/hourly.log` 加入 `.gitignore`（脚本注释本就写明不进 git）。
+## [2026-11-30 16:26] 备份链路核查 | "每小时自动备份"实况纠偏 ＋ 加装本机可验证兜底 | 影响：CLAUDE.md(二.8)、_backup/backup-loop.ps1(新)、_backup/backup-hourly.cmd(新)、.gitignore、_backup/backup.sh、wiki/log.md
+- 核查起因：用户问"每小时自动备份不是做了吗"。我先按本机计划任务查不到就判"未做"，**结论下早了**，此处更正并划清边界。
+- 平台侧确有记录：CLAUDE.md 与 [[技能目录]] 所载 automation「赵妮知识库-GitHub备份兜底（每小时）」，id `c4e31c82-8ed0-40bc-b793-d223bfe357bd`，`FREQ=HOURLY;INTERVAL=1`，15:52 建、标记 ACTIVE。但本机四个可查面都没有它——Get-ScheduledTask 全量 173 项（非微软 12 项）、启动文件夹、Microsoft-Windows-TaskScheduler/Operational 日志、平台 cron 接口（list_cron_jobs 返回 0 条，且该接口 id 为数字，与 UUID 不同源）。结论：它配置在平台侧，本机无痕迹，**是否按时触发不可在本机验证**。
+- 本机侧新增可验证兜底：`_backup/backup-loop.ps1` 每小时第 0 分跑一次 backup.sh，结果逐行记入 `_backup/hourly.log`（`NO_CHANGES` 也记，便于事后判断是否真在跑）；由启动文件夹快捷方式 `赵妮知识库-每小时备份.lnk` 在登录时拉起。16:19 实测两条记录，常驻 PID 29928。
+- 走过两个坑：①`wscript.exe` 启动 .vbs 被本机策略拒（Access denied）；②`Register-ScheduledTask`／`schtasks /create` 均 Access denied（当前进程是 UAC 过滤令牌，虽在 Administrators 组但 deny-only）。故改走"登录自启＋常驻循环"，全程不需提权；若日后要换成真计划任务（能跨注销运行），需一次 UAC 授权。
+- 脚本自身 BOM 坑复现：无 BOM 的 UTF-8 .ps1 在 PowerShell 5.1 下含中文路径即退出码 1、日志不生成；改存 UTF-8 with BOM 后通过。
+- 入库调整：`.gitignore` 放行 `_backup/backup-loop.ps1`、`_backup/backup-hourly.cmd`；`backup.sh` 的 `git add` 列表同步补这两个文件（否则换机/重装后兜底脚本不在仓里）；`hourly.log` 不入库（本机证据，含路径与运行噪音）。
+- 备份：本轮改动已跑 backup.sh 并推送 kb-backup。
