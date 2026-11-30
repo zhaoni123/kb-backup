@@ -14,6 +14,8 @@
 !/_backup/rules/
 !/_backup/rules/**
 !/_backup/backup.sh
+!/_backup/backup-loop.ps1
+!/_backup/backup-hourly.cmd
 !/.gitignore
 
 # 明确排除（即使上面误放行也不入库）

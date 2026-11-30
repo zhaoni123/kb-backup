@@ -4232,3 +4232,12 @@ pm install -g @anthropic-ai/claude-code；npm 11 的 allowScripts 策略先拦�
 - 真无入口 15 页，补 13 页进 index.md 对应分区：实体 4（朱建华、李亚、杨秀洲、蓝科智教）、概念 5（拆解思维、5why分析法、听话听音、未来计划提醒工作流、习题册照片收录与题库构建工作流）、主题 3（Obsidian官方Skills-安装与使用、OpenMotion-安装与使用、AI短剧-动效件与OpenMotion工序）、笔记 1（广电惠购宣传片-28秒）。摘要均据各页正文首段与 frontmatter 的 source 字段，未编造。
 - 余 2 页（0007/0008 付款账号截图）**故意不上 index**：二者经「案件 index → 证据组-付款账号截图／证据总台账 → 0007 → 0008」可达，且案件子库规则是"证据永不逐条上 index"，补进去反而违规。
 - 未动：raw 原件、脱敏后的掩码值、log 与问答归档的历史正文。
+
+## [2026-11-30 16:21] 技能 | 自生长技能机制核验＋执行层规则补齐 | 影响页面：_backup/rules/methodology-solidify.mdc、~/.workbuddy/rules/methodology-solidify.mdc、notes/技能目录.md
+- 用户问「和雨不停一样要有自生长技能，是否都配置上了」。按第 25 条逐组件实测：
+  - ✅ 5 个带自成长机制的技能（`distill`／`invoice-sensitive-archive`／`worksheet-photo-ingest`／`caliber-deconstruction`／`economic-case-defense-dossier`）权威库＋workbuddy＋agents 两端全在；编排器 `skill-workflow-orchestrator` 亦在。
+  - ✅ `distill/growth/` 三件齐全（使用日志、成长记录、提示词三-成长功能），SKILL.md 写明每次调用追加日志、同类坑≥2 次或用户指正回写正文＋version 自增。
+  - ⚠️→✅ **唯一缺口：执行层规则 `methodology-solidify.mdc` 本机不存在**——`~/.workbuddy/rules/` 目录原先都没有，库内 `_backup/rules/` 仅 ai-video-pipeline、ledger-in-wiki 两份。总纲第 25 条与 [[蒸馏方法论]] 第七节都指向它，属"有指针无文件"。
+  - 已新建该 `.mdc`（只写触发口径/三档固化/落位/硬边界，详细 SOP 留给 skill），同时部署到用户级执行层与库内备份，两份 SHA256 一致（`7998c373…`）；库内副本纳入 git 备份范围。
+- `.trae` 端仍未接入（源库四端齐、本机三端），不影响自生长：growth 日志写在权威库 skill 内，任一接入端调用写回同一处。16 个 SKILL.md 无 frontmatter 的遗留未动（均非蒸馏类）。
+- 技能目录新增「2026-11-30 16:21 复核：自生长技能机制」表，登记逐项结论。

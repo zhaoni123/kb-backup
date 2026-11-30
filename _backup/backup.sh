@@ -33,7 +33,7 @@ set_proxy() {
 set_proxy
 
 # 3. 暂存备份范围（雨不停规则 + 本机核心规则文件）
-git add CLAUDE.md AGENTS.md WIKI-SCHEMA.md wiki/ _backup/rules/ _backup/backup.sh .gitignore 2>/dev/null
+git add CLAUDE.md AGENTS.md WIKI-SCHEMA.md wiki/ _backup/rules/ _backup/backup.sh _backup/backup-loop.ps1 _backup/backup-hourly.cmd .gitignore 2>/dev/null
 
 if git diff --cached --quiet; then
   echo "NO_CHANGES"
