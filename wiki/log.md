@@ -4377,3 +4377,6 @@ aw/00_收件箱/文件/。
 - 必做项：工作要求与习惯.md 补登近一日唯一新增长期规则（11-30 11:15 浏览器下载直连安装包桶）；其余 11-30 工作记忆均单次任务不登记。
 - 执行层如实核对：automation 2 个（每小时备份＋本 Lint）ACTIVE 在位；03:00 Ingest／04:30 飞书妙记／04:45 微信读书因本机无脚本与 connector 为「待依赖到位」，不虚报；rules 实存 1 条 methodology-solidify.mdc。
 - raw 全程只读，未改/移/删任何文件；报告见 [[2026-12-01巡检报告]]。
+
+## [2026-12-01 09:02] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 脚本输出 `NO_CHANGES`（本小时无改动，幂等正常退出），无 commit、无推送；本地 HEAD 与远端 origin/main 同为 `638a337`。origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 未动。本条 log 变更下次运行补推。
