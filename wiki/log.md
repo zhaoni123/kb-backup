@@ -4363,3 +4363,10 @@ aw/00_收件箱/文件/。
 
 ## [2026-11-30 19:59] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 有变更 → commit `8a9f1ef`（1 文件／+3 行），`git push origin HEAD:main` 推送成功（`911af24..8a9f1ef`）。origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 未动。本条 log 变更下次运行补推。
+
+## [2026-11-30 21:01] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `47b2d9a`（1 文件／+3 行），`git push origin HEAD:main` 推送成功（`8a9f1ef..47b2d9a`）。origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 未动。本条 log 变更下次运行补推。
+
+## [2026-12-01 08:45] 录入 | 诸子阶家住址门禁与物业电话入库（库外加密库＋wiki 掩码索引） | 影响：notes/敏感凭证索引.md、_agent-tools/secrets/索引.md、_agent-tools/secrets/entries/zhuzhijie-home.enc
+- 用户口述「记住：我的诸子阶家——一楼门禁密码、地库门禁、物业电话」。按红线（门牌/门禁/账号属敏感值，wiki 一律掩码、真值只在库外 DPAPI 加密库），真值写入 `_agent-tools/secrets/entries/zhuzhijie-home.enc`（字段 gate1_password／garage_gate／property_phone，owner 赵妮），secrets.ps1 get 回读校验通过；写入时经 UTF-8 BOM 修正首版中文乱码，最终密文回读中文正常。
+- wiki `notes/敏感凭证索引.md` 第四节加一行掩码指针（`7777****`／`****#`／`029-8966****`），库外明文索引 `secrets/索引.md` 加一行条目登记；grep 复核 wiki 三值零明文命中。
