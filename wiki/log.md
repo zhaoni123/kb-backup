@@ -4370,3 +4370,10 @@ aw/00_收件箱/文件/。
 ## [2026-12-01 08:45] 录入 | 诸子阶家住址门禁与物业电话入库（库外加密库＋wiki 掩码索引） | 影响：notes/敏感凭证索引.md、_agent-tools/secrets/索引.md、_agent-tools/secrets/entries/zhuzhijie-home.enc
 - 用户口述「记住：我的诸子阶家——一楼门禁密码、地库门禁、物业电话」。按红线（门牌/门禁/账号属敏感值，wiki 一律掩码、真值只在库外 DPAPI 加密库），真值写入 `_agent-tools/secrets/entries/zhuzhijie-home.enc`（字段 gate1_password／garage_gate／property_phone，owner 赵妮），secrets.ps1 get 回读校验通过；写入时经 UTF-8 BOM 修正首版中文乱码，最终密文回读中文正常。
 - wiki `notes/敏感凭证索引.md` 第四节加一行掩码指针（`7777****`／`****#`／`029-8966****`），库外明文索引 `secrets/索引.md` 加一行条目登记；grep 复核 wiki 三值零明文命中。
+
+## [2026-12-01 08:50] lint | 赵妮库首轮每日体检（460 页实测） | 影响：notes/2026-12-01巡检报告.md（新建）、notes/工作要求与习惯.md（第35条补登11-30下载直连规则）、entities/倪永存-职务侵占案/notes/待补原件清单-资料完整引用.md 与 找件清单-14原件待发.md（status closed→stable）、本行
+- 分区统计脚本扫描与磁盘实测一致：460 页（+1 本报告＝461）；status stable154/draft288/conflicting7/needs-review3/final1(非法)/无status7。孤立页 0、BOM/CR 0。
+- 五类检查：悬链 247 目标/1142 处（绝大多数为建库删除内容的历史引用＋案件规划占位＋库外文档，按 11-30 用户口径不逐个改正文）；缺来源段严格 46/放宽 37（多为变体标题或体例外）；非法 status 3（修 2 留档 1——致公安法律意见书 final 涉 raw 双份约束待授权）；frontmatter 缺失 7（子库 AGENTS.md 体例，待拍板）。
+- 必做项：工作要求与习惯.md 补登近一日唯一新增长期规则（11-30 11:15 浏览器下载直连安装包桶）；其余 11-30 工作记忆均单次任务不登记。
+- 执行层如实核对：automation 2 个（每小时备份＋本 Lint）ACTIVE 在位；03:00 Ingest／04:30 飞书妙记／04:45 微信读书因本机无脚本与 connector 为「待依赖到位」，不虚报；rules 实存 1 条 methodology-solidify.mdc。
+- raw 全程只读，未改/移/删任何文件；报告见 [[2026-12-01巡检报告]]。
