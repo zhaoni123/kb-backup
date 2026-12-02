@@ -4386,3 +4386,12 @@ aw/00_收件箱/文件/。
 
 ## [2026-12-01 11:22] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 有变更 → commit `6b8199f`（1 文件／+4-1 行），`git push origin HEAD:main` 推送成功（`fdb6ba2..6b8199f`）；本地 HEAD 与远端 origin/main 同为 `6b8199f`。origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 未动。本条 log 变更下次运行补推。
+
+## [2026-12-01 12:23] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `2a39157`（1 文件／+4-1 行），`git push origin HEAD:main` 推送成功（`6b8199f..2a39157`）；本地 HEAD 与远端 origin/main 同为 `2a39157`。origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 未动。本条 log 变更下次运行补推。
+## [2026-12-02 10:58] lint | 赵妮库第二轮每日体检（461 页实测） | 影响：notes/2026-12-02巡检报告.md（新建）、本行
+- 分区脚本扫描与磁盘实测一致：461 页（昨日 460＋昨日巡检报告 1）；status stable155/draft288/conflicting7/needs-review3/final1(非法)/无status7。孤立页 0、BOM/CR 0。
+- 五类检查：悬链 248 目标/1157 处（较昨日 +1/+15，全部来自昨日报告页反引号示例链接被脚本计入，非真实新增缺页，按 11-30 口径不改正文）；缺来源段严格43/放宽37；非法 status 1（昨日 2 个 closed→stable 修复已生效，剩致公安法律意见书 final 涉 raw 双份约束待授权）；frontmatter 缺失 7（子库 AGENTS.md 体例）＋缺 source 字段16/tags5。
+- 必做项：近一日（12-01）日志 7 条均为单次敏感凭证入库＋首轮 Lint＋每小时备份，工作记忆无 12-01 新文件——无新增长期习惯，工作要求与习惯.md 判定「无更新」，未改动；第4节执行层（automation×2、rules 1 条）核对在位一致。
+- 执行层如实核对：automation 2 个（每小时备份＋本 Lint）ACTIVE；03:00 Ingest／04:30 飞书妙记／04:45 微信读书依赖脚本与目录本机均不存在，如实记「待依赖到位」，不虚报。
+- raw 全程只读，未改/移/删任何文件；报告见 [[2026-12-02巡检报告]]。
