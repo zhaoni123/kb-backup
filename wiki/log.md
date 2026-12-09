@@ -4535,3 +4535,14 @@ aw/00_收件箱/文件/。
 ## [2026-12-07 16:03] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 运行备份脚本输出 `NO_CHANGES`（备份范围本小时无改动，幂等正常退出，Exit 0），无 commit、无 push。按规则 4 不做额外操作（NO_CHANGES 分支不 push，未主动补推）。
 - 复核：本地 HEAD＝`5c8d79e`，远端 origin/main＝`777dad3`，本地领先 4 提交待推（`64ae5ac`／`6378bc2`／`a9326d6`／`5c8d79e`）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。待推提交连同本条 log 由下次运行补推。
+
+## [2026-12-07 17:05] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `49d78be`（1 文件／+4 行，提交上轮 16:03 追加的 log）；`git push origin HEAD:main` 推送成功（`777dad3..49d78be`，此前滞留的 `64ae5ac`／`6378bc2`／`a9326d6`／`5c8d79e` 一并推走，远端恢复同步）。
+- 复核：git status 干净；本地 HEAD＝远端 origin/main＝`49d78be`；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
+
+## [2026-12-09 16:43] lint | 赵妮库第七轮每日体检（467 页实测） | 影响：notes/2026-12-09巡检报告.md（新建）、本行
+- 分区脚本与磁盘实测一致：467 页（＝上轮报告落盘后基线，本报告落盘后 468）；status stable160/draft288/conflicting7/needs-review4/final1(非法)/无status7。孤立页 0、BOM/CR 0。
+- 五类检查与上轮完全持平：悬链 248 目标/1161 处（严格剔代码块 246/1157，链接总 9405）；缺来源段严格43/放宽37；非法 status 1（致公安意见书 final 待授权）；frontmatter 缺 7（子库 AGENTS.md）＋source16/tags5。
+- 必做项：近一日 log 末条停在 12-07 17:05，12-08 全天＋12-09 至今零留痕（约 48h），工作记忆无 12-08/12-09 新文件——无新增长期习惯，工作要求与习惯.md「无更新」未改动；身份与孩子学习条目维持赵妮适配不恢复。
+- 执行层如实核对：automation 2 个 ACTIVE 在位（备份兜底＋本 Lint，本次 16:43 触发按补跑）；**备份兜底与 log 双双停在 12-07 17:05，约 48 小时无执行留痕，git 本地＝远端＝49d78be 已同步、无待推提交**，如实记录不虚报；03:00 Ingest／04:30 飞书妙记／04:45 微信读书仍无脚本与 connector，如实「待依赖到位」；rules 实存 1 条 methodology-solidify.mdc。
+- raw 全程只读，未改/移/删任何文件；报告见 [[2026-12-09巡检报告]]。
