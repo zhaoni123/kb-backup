@@ -4657,3 +4657,8 @@ aw/00_收件箱/文件/。
 ## [2026-12-16 19:33] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 有变更 → commit `2e4cef0`（1 文件／+4 行，提交上轮 18:01 追加的 log）；`git push origin HEAD:main` **推送成功**（`c897137..2e4cef0`）。
 - 复核：git status 干净；本地 HEAD＝远端 origin/main＝`2e4cef0`；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行触发 commit+push 补推。
+
+## [2026-12-16 20:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `c78c45e`（1 文件／+4 行，提交上轮 19:33 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
+- 复核：本地 HEAD＝`c78c45e`，远端本轮网络不通（`ls-remote` 亦失败）无法查询，按上次已知 `2e4cef0` 记，本地约领先 1 提交待推（`c78c45e`）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行触发 commit+push 补推。
+- 经验：与 12-16 09:40／12:02／13:00／14:25／15:01／16:01 同类网络中断（17:00 起曾连续 3 次推送成功后本轮再次中断），处理一致——如实记录、留待下次新增 log/其他变更触发 commit+push 时一并推走滞留提交即可，勿改绑远端。
