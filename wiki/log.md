@@ -4607,3 +4607,14 @@ aw/00_收件箱/文件/。
 ## [2026-12-15 11:01] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 有变更 → commit `76980a3`（1 文件／+4 行，提交上轮 10:20 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
 - 复核：本地 HEAD＝`76980a3`，远端 origin/main＝`cd91da1`（本地领先 1 提交待推）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行补推。
+
+## [2026-12-16 09:40] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `7e08603`（1 文件／+4 行，提交上轮 12-15 11:01 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
+- 复核：本地 HEAD＝`7e08603`，远端 origin/main＝`cd91da1`（本地领先 1 提交待推）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行补推。
+
+## [2026-12-16 11:40] lint | 赵妮库第十一轮每日体检（471 页实测） | 影响：notes/2026-12-16巡检报告.md（新建）、本行
+- 分区脚本与磁盘实测一致：471 页（＝上轮报告落盘后基线，本报告落盘后 472）；status stable164/draft288/conflicting7/needs-review4/final1(非法)/无status7。孤立页 0、BOM 0。
+- 五类检查与上轮完全持平：悬链 248 目标/1161 处（严格剔代码块 246/1157，链接总 9425）；缺来源段严格43/放宽37；非法 status 1（致公安意见书 final 待授权）；frontmatter 缺 7（子库 AGENTS.md）＋source16/tags5。
+- 必做项：近一日 log 末条 12-16 09:40 备份兜底（推送失败），12-15 11:01→12-16 09:40 约 22.5h 空档（均备份例行动作），工作记忆无 12-16 新文件——无新增长期习惯，工作要求与习惯.md「无更新」未改动；身份与孩子学习条目维持赵妮适配不恢复。第4节执行层核对：automation 2 个登记在位、rules 实存 1 条 methodology-solidify.mdc，与总纲一致。
+- 执行层如实核对：automation 2 个 ACTIVE 在位（备份兜底＋本 Lint，本次 11:40 触发按补跑）；备份兜底 12-16 09:40 恢复但推送网络中断失败（`Recv failure: Connection was reset`），本地 `7e08603`／远端 `cd91da1` 领先 1 提交待推，如实记录不虚报；03:00 Ingest／04:30 飞书妙记／04:45 微信读书仍无脚本与 connector，如实「待依赖到位」。
+- raw 全程只读，未改/移/删任何文件；报告见 [[2026-12-16巡检报告]]。
