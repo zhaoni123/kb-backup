@@ -4603,3 +4603,7 @@ aw/00_收件箱/文件/。
 ## [2026-12-15 10:20] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 运行备份脚本输出 `NO_CHANGES`（本小时备份范围内无改动，幂等正常退出，Exit 0），无 commit、无推送。
 - 复核：git status 干净；本地 HEAD＝远端 origin/main＝`cd91da1`（较上次记录 752287c 已推进，说明 09:41 后提交已推走，当前同步、无待推）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行补推。
+
+## [2026-12-15 11:01] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `76980a3`（1 文件／+4 行，提交上轮 10:20 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
+- 复核：本地 HEAD＝`76980a3`，远端 origin/main＝`cd91da1`（本地领先 1 提交待推）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行补推。
