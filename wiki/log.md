@@ -4708,3 +4708,8 @@ aw/00_收件箱/文件/。
 - 有变更 → commit `3176d8f`（1 文件／+5 行，提交上轮 18:53 追加的 log）；`git push origin HEAD:main` **推送失败**：`Failed to connect to github.com:443 after 21082 ms`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
 - 复核：本地 HEAD＝`3176d8f`，远端 origin/main＝`fb6e1e8`（本轮脚本运行时网络不通；事后 `ls-remote` 实测可通，远端仍停在 `fb6e1e8`），本地领先 5 提交待推（`a0c0a92`／`e62c38f`／`f75a3e3`／`120f87f`／`3176d8f`）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行触发 commit+push 补推。
 - 经验：与 12-17 13:01／14:14／15:00 同类网络中断，处理一致——如实记录、留待下次新增 log/其他变更触发 commit+push 时一并推走滞留提交即可，勿改绑远端。
+
+## [2026-12-17 20:01] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `82e4b2f`（1 文件／+5 行，提交上轮 19:00 追加的 log）；`git push origin HEAD:main` 推送成功（`fb6e1e8..82e4b2f`，此前 13:01／14:14／15:00／18:53／19:00 多轮网络中断滞留的 5 个提交一并推走，远端恢复同步）。
+- 复核：git status 干净；本地 HEAD＝远端 origin/main＝`82e4b2f`（ls-remote 实测一致）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行触发 commit+push 补推。
+- 经验：连续多轮网络中断后本轮网络恢复，脚本一次 push 自动补推全部滞留提交，无需人工干预。
