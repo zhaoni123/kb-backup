@@ -4748,3 +4748,9 @@ aw/00_收件箱/文件/。
 ## [2026-12-18 12:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 运行备份脚本输出 `NO_CHANGES`（本小时备份范围内无改动，幂等正常退出，Exit 0），无 commit、无 push；按规则 4 未主动 push。
 - 复核：追加 log 前 git status 干净；本地 HEAD＝`e0f7bbd`（11:05 lint 提交），远端 origin/main＝`38e9a0e`（ls-remote 实测一致），本地领先 1 提交待推（`e0f7bbd`）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行触发 commit+push 一并补推。
+
+## [2026-12-18 13:01] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `b68c20c`（1 文件／+4 行，提交上轮 12:00 追加的 log）；`git push origin HEAD:main` **推送失败**：`Connection timed out after 300022 milliseconds`（网络中断，脚本耗时 5m07s），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
+- 复核：本地 HEAD＝`b68c20c`；远端本轮网络不通（`ls-remote` 亦无输出）无法查询，按上次已知 `38e9a0e` 记，本地约领先 2 提交待推（`e0f7bbd`／`b68c20c`）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。
+- 已在 `wiki/log.md` 追加本轮记录（下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+- 经验：与 12-17 多次同类网络中断一致——如实记录、留待下次新增 log/其他变更触发 commit+push 时一并推走全部滞留提交即可，勿改绑远端。
