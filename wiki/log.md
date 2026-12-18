@@ -4744,3 +4744,7 @@ aw/00_收件箱/文件/。
 - 必做项 `工作要求与习惯.md` 判定「无更新」未改动（近一日 14 条 log 全为备份兜底例行动作，工作记忆无 12-17/12-18 新文件）；身份与孩子学习条目维持赵妮适配。第4节执行层核对 automation 2 个＋rules 1 条，与总纲一致。
 - 执行层：automation 2 个 ACTIVE 在位（备份兜底＋本Lint）；3 项同步任务（Ingest/飞书妙记/微信读书）依赖脚本与目录本机均不存在，如实「待依赖到位」；备份兜底 12-17 全天正常、多次网络中断均下次补推、跨夜 00:01→11:02 约 11h 空档，本地＝远端已知 38e9a0e（本轮 ls-remote 无输出如实标注）。
 - 产出 wiki/notes/2026-12-18巡检报告.md；raw 全程只读。收尾 backup.sh 结果见下次运行补记。
+
+## [2026-12-18 12:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 运行备份脚本输出 `NO_CHANGES`（本小时备份范围内无改动，幂等正常退出，Exit 0），无 commit、无 push；按规则 4 未主动 push。
+- 复核：追加 log 前 git status 干净；本地 HEAD＝`e0f7bbd`（11:05 lint 提交），远端 origin/main＝`38e9a0e`（ls-remote 实测一致），本地领先 1 提交待推（`e0f7bbd`）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行触发 commit+push 一并补推。
