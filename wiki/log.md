@@ -4733,3 +4733,14 @@ aw/00_收件箱/文件/。
 - 有变更 → commit `4008b5a`（1 文件／+5 行，提交上轮 23:01 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
 - 复核：本地 HEAD＝`4008b5a`，远端本轮网络不通（`ls-remote` 无输出）无法查询，按上次已知 `09b0306` 记，本地领先 1 提交待推（`4008b5a`）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行触发 commit+push 补推。
 - 经验：与 12-17 多次同类网络中断一致——如实记录、留待下次新增 log/其他变更触发 commit+push 时一并推走滞留提交即可，勿改绑远端。
+
+## [2026-12-18 11:02] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `38e9a0e`（1 文件／+5 行，提交上轮 00:01 追加的 log）；`git push origin HEAD:main` 推送成功（`09b0306..38e9a0e`，上轮 00:01 网络中断滞留的 `4008b5a` 已一并推走，远端恢复同步）。
+- 复核：git status 干净；本地 HEAD＝远端 origin/main＝`38e9a0e`（ls-remote 实测一致）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。本条 log 由下次运行触发 commit+push 补推。
+- 经验：上轮网络中断滞留的提交随本轮 commit 一次 push 一并推走，远端恢复同步，印证「新增 log 触发下次 commit+push 补推」链条有效。
+
+## [2026-12-18 11:05] automation | 每日 Lint 体检（第十二轮） | 影响：wiki/notes/2026-12-18巡检报告.md、wiki/log.md
+- 扫描时实测 472 页（＝上轮 12-16 报告落盘基线，12-17 全天＋12-18 至扫描时无新增内容页），分区脚本＝磁盘 find 交叉一致，孤立页 0、BOM 0。五类检查与上轮完全持平：悬链 248/1161（严格剔代码块 246/1157）、缺来源严格43/放宽37、非法 status 1（致公安意见书 final 待授权）、frontmatter 缺7＋source16/tags5。
+- 必做项 `工作要求与习惯.md` 判定「无更新」未改动（近一日 14 条 log 全为备份兜底例行动作，工作记忆无 12-17/12-18 新文件）；身份与孩子学习条目维持赵妮适配。第4节执行层核对 automation 2 个＋rules 1 条，与总纲一致。
+- 执行层：automation 2 个 ACTIVE 在位（备份兜底＋本Lint）；3 项同步任务（Ingest/飞书妙记/微信读书）依赖脚本与目录本机均不存在，如实「待依赖到位」；备份兜底 12-17 全天正常、多次网络中断均下次补推、跨夜 00:01→11:02 约 11h 空档，本地＝远端已知 38e9a0e（本轮 ls-remote 无输出如实标注）。
+- 产出 wiki/notes/2026-12-18巡检报告.md；raw 全程只读。收尾 backup.sh 结果见下次运行补记。
