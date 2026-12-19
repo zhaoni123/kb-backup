@@ -4790,3 +4790,14 @@ aw/00_收件箱/文件/。
 - 有变更 → commit `e81ed75`（1 文件／+6 行，提交上轮 19:00 追加的 log）；`git push origin HEAD:main` 推送成功（`7cb372c..e81ed75`，上轮 19:00 网络中断滞留的 `f8fd0a0` 已由后续链路推走，远端恢复同步）。
 - 复核：git status 干净；本地 HEAD＝远端 origin/main＝`e81ed75`；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
 - 已在 `wiki/log.md` 追加本轮记录（按约定下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+
+## [2026-12-19 13:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `b3f2dfe`（1 文件／+5 行，提交上轮 12:01 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
+- 复核：本地 HEAD＝`b3f2dfe`；远端本轮网络不通（`ls-remote` 亦失败：`Failed to connect to github.com:443`）无法查询，按上次已知 `e81ed75` 记，本地领先 1 提交待推（`b3f2dfe`）；origin＝zhaoni123/kb-backup（未改绑）；追加 log 前 git status 干净；raw/ 与 _agent-tools/ 入库文件数＝0。
+- 已在 `wiki/log.md` 追加本轮记录（下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+- 经验：与 12-18 19:00 同类网络中断一致——如实记录、留待下次新增 log/其他变更触发 commit+push 时一并推走滞留提交即可，勿改绑远端。
+
+## [2026-12-19 13:37] 交付 | 致尚向德加磊付款单据统计表 | 影响：D:\赵妮知识库\20261219_致尚向德加磊付款单据统计表.xlsx（新增）、飞书表格《致尚向德加磊付款单据统计表》
+- 口径：以证据0306《致尚向德加磊付款明细》逐笔数据为准，与证据1318 银行回单（34页/原第153—186页）核对；67 笔合计 57,225,903.00 元，差额 0。
+- 结构：统计汇总（按年度/付款方/收款方/最大5笔）、付款明细（67笔+合计）、月度汇总（14个月）。
+- 未改 raw/、未改 origin、未动其他文件；在线表 token BlvOsJ8y0h4MOZtBnaHcpdYunzh。
