@@ -4825,3 +4825,9 @@ aw/00_收件箱/文件/。
 - 复核：追加 log 前 git status 干净；本地 HEAD＝`eaab288`；远端本轮网络不通（`ls-remote` 亦失败：`Failed to connect to github.com:443`）无法查询，按上次已知 `e81ed75` 记，本地领先 5 提交待推（`b3f2dfe`／`2920331`／`b30d417`／`11c1e5b`／`eaab288`）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
 - 已在 `wiki/log.md` 追加本轮记录（下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
 - 经验：与 12-19 13:00／14:16／15:01／16:00 同类网络中断一致——如实记录、留待下次新增 log/其他变更触发 commit+push 时一并推走全部滞留提交即可，勿改绑远端。
+
+## [2026-12-20 12:03] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `9cd78e8`（1 文件／+6 行，提交上轮 12-19 17:00 追加的 log）；`git push origin HEAD:main` 推送成功（`e81ed75..9cd78e8`，此前 12-19 多轮网络中断滞留的 5 个提交 `b3f2dfe`／`2920331`／`b30d417`／`11c1e5b`／`eaab288` 一并推走，远端恢复同步）。
+- 复核：追加 log 前 git status 干净；本地 HEAD＝远端 origin/main＝`9cd78e8`（ls-remote 实测一致）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
+- 已在 `wiki/log.md` 追加本轮记录（下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+- 经验：连续多轮网络中断后本轮网络恢复，脚本一次 push 自动补推全部滞留提交，无需人工干预，印证「新增 log 触发下次 commit+push 补推」链条有效。
