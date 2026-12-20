@@ -4939,3 +4939,8 @@ aw/00_收件箱/文件/。
 - 运行备份脚本输出 `NO_CHANGES`（本小时备份范围内无改动，幂等正常退出，Exit 0），无 commit、无 push；按规则 4 未主动 push。
 - 复核：追加 log 前 git status 干净；本地 HEAD＝远端 origin/main＝`c7ebc37`（ls-remote 实测一致，上轮 04:00 网络中断滞留的 `4d5b71a` 已由 05:00 lint 链路推走，远端同步、无待推）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
 - 按规则 6 仅追加本条 log（下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+
+## [2026-12-21 06:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `c99dd52`（1 文件／+5 行，提交上轮 05:03 追加的 log）；`git push origin HEAD:main` 推送成功（`c7ebc37..c99dd52`）。
+- 复核：追加 log 前 git status 干净；本地 HEAD＝远端 origin/main＝`c99dd52`；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
+- 已在 `wiki/log.md` 追加本轮记录（按约定下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
