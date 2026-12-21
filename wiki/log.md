@@ -5054,3 +5054,15 @@ aw/00_收件箱/文件/。
 - 有变更 → commit `8bc4d12`（1 文件／+5 行，提交上轮 03:01 追加的 log）；`git push origin HEAD:main` 推送成功（`0f791d0..8bc4d12`，此前 02:01／03:01 网络中断滞留的 `04d8cd4`／`491faf5` 一并推走，远端恢复同步）。
 - 复核：追加 log 前 git status 干净；本地 HEAD＝`8bc4d12`；脚本明确输出推送成功，事后 ls-remote 本轮网络不通（`Recv failure: Connection was reset`）无法二次查询；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
 - 已在 `wiki/log.md` 追加本轮记录（按约定下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+
+## [2026-12-22 05:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `b581c62`（1 文件／+5 行，提交上轮 04:00 追加的 log）；`git push origin HEAD:main` 推送成功（`8bc4d12..b581c62`）。
+- 复核：追加 log 前 git status 干净；本地 HEAD＝远端 origin/main＝`b581c62`（ls-remote 实测一致）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
+- 已在 `wiki/log.md` 追加本轮记录（按约定下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+
+## [2026-12-22 05:01] lint | 赵妮库第十四轮每日体检（474 页实测） | 影响：wiki/notes/2026-12-22巡检报告.md（新建）、本行
+- 全库 474 页实测（＝上轮 [[2026-12-21巡检报告]] 落盘后基线；12-21 报告落盘后至本轮扫描时 log 全为每小时备份兜底、无新增内容页），分区脚本＝磁盘 find 交叉一致；落盘本报告后 475。孤立页 0（上轮 12-18 报告页暂态已恢复）、BOM 0。status stable167/draft288/conflicting7/needs-review4/final1(非法)/无status7。
+- 五类检查：悬链 249/1162（严格剔代码块 247/1158，较上轮 +1 目标＝上轮报告页内链被计入，非真缺页）；严格缺来源 43/放宽 37；非法 status 1（致公安意见书 final 待授权）；frontmatter 缺 7＋source16/tags5——除悬链微增外与上轮持平。
+- 必做项 `wiki/notes/工作要求与习惯.md` 判定「无更新」未改动（近一日无新增非备份条目，工作记忆无 12-22 新文件）；身份＝创界公司股东兼副总经理、孩子学习条目维持赵妮适配不恢复。第4节执行层核对 automation 2 个＋rules 1 条，与总纲一致。
+- 执行层：automation 2 个 ACTIVE 在位（备份兜底 c4e31c82＋本 Lint d31d0a41，本次 05:00 准点）；3 项同步任务（Ingest/飞书妙记/微信读书）脚本与目录本机实测仍不存在，如实「待依赖到位」；备份兜底 12-21 全天至 12-22 逐小时正常、无跨夜空档，30 条中 13 条推送失败均下次补推，扫描时本地＝远端 `b581c62` 已同步。
+- 报告见 [[2026-12-22巡检报告]]，上轮见 [[2026-12-21巡检报告]]（本行以 wikilink 引用，保持报告链完整、避免孤立页）。raw 全程只读；收尾跑 backup.sh。
