@@ -5014,3 +5014,8 @@ aw/00_收件箱/文件/。
 - 有变更 → commit `eba9247`（1 文件／+5 行，提交上轮 19:00 追加的 log）；`git push origin HEAD:main` **推送失败**：`Failed to connect to github.com:443 after 21049 ms`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
 - 复核：追加 log 前 git status 干净；本地 HEAD＝`eba9247`；远端本轮网络不通（ls-remote 亦失败：`Recv failure: Connection was reset`）无法查询，按上次已知 `bdd2905` 记，本地领先 4 提交待推（`1cb7068`／`0de595a`／`a5059ef`／`eba9247`，含 17:00／18:00／19:00 网络中断滞留提交）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
 - 已在 `wiki/log.md` 追加本轮记录（下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+
+## [2026-12-21 21:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `8d3633d`（1 文件／+5 行，提交上轮 20:00 追加的 log）；`git push origin HEAD:main` 推送成功（`bdd2905..8d3633d`，此前 17:00／18:00／19:00／20:00 网络中断滞留的 4 个提交 `1cb7068`／`0de595a`／`a5059ef`／`eba9247` 一并推走，远端恢复同步）。
+- 复核：追加 log 前 git status 干净；本地 HEAD＝远端 origin/main＝`8d3633d`（ls-remote 实测一致）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
+- 已在 `wiki/log.md` 追加本轮记录（按约定下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
