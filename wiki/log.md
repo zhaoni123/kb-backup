@@ -4969,3 +4969,8 @@ aw/00_收件箱/文件/。
 - 有变更 → commit `2420805`（1 文件／+5 行，提交上轮 10:13 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
 - 复核：追加 log 前 git status 干净；本地 HEAD＝`2420805`；远端 main＝`2d80ad1`（脚本运行时网络不通，事后 ls-remote 可通但远端未推进），本地领先 1 提交待推（`2420805`）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
 - 已在 `wiki/log.md` 追加本轮记录（下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
+
+## [2026-12-21 12:02] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `5b57371`（1 文件／+5 行，提交上轮 11:02 追加的 log）；`git push origin HEAD:main` 推送成功（`2d80ad1..5b57371`，上轮 11:02 网络中断滞留的 `2420805` 已一并推走，远端恢复同步）。
+- 复核：追加 log 前 git status 干净；本地 HEAD＝远端 origin/main＝`5b57371`（ls-remote 实测一致，同步健康）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。
+- 已在 `wiki/log.md` 追加本轮记录（按约定下次运行补推）；未改 raw/、未改绑 origin、未做额外操作。
