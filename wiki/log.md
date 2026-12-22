@@ -5130,3 +5130,7 @@ aw/00_收件箱/文件/。
 ## [2026-12-22 21:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 有变更 → commit `990fe41`（1 文件／+4 行，提交上轮 20:01 追加的 log）；`git push origin HEAD:main` 推送成功（`c1933db..990fe41`）。
 - 复核：追加 log 前 git status 干净；本地 HEAD＝远端 origin/main＝`990fe41`（`git push` 输出确认）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。按约定仅追加本条 log（下次运行补推），未做额外操作。
+
+## [2026-12-22 22:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 有变更 → commit `c733e5b`（1 文件／+4 行，提交上轮 21:00 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。未重试、未改绑 origin。
+- 复核：追加 log 前 git status 干净；本地 HEAD＝`c733e5b`；远端本轮网络不通（`ls-remote` 亦失败：`Failed to connect to github.com:443`）无法查询，按上次已知 `990fe41` 记，本地领先 1 提交待推（`c733e5b`）；origin＝zhaoni123/kb-backup（未改绑）；raw/ 与 _agent-tools/ 入库文件数＝0。按约定仅追加本条 log（下次运行补推），未做额外操作。
