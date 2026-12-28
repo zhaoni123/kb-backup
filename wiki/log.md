@@ -5368,3 +5368,6 @@ aw/00_收件箱/文件/。
 
 ## [2026-12-27 21:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 运行 `backup.sh` 有变更 → commit `69eb653`（1 文件／+3 行，提交 20:00 追加的 log）；`git push origin HEAD:main` **推送失败**：`Recv failure: Connection was reset`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。本地领先远端 1 提交待推，按约定追加本条 log（下次运行触发 commit+push 时一并补推），未改 raw/、未改绑 origin、未做额外操作。
+
+## [2026-12-27 22:01] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 运行 `backup.sh` 有变更 → commit `f234fa4`（1 文件／+3 行，提交 21:00 追加的 log）；`git push origin HEAD:main` **推送失败**：`Failed to connect to github.com:443 after 21094 ms`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。本地 HEAD＝`f234fa4`，远端 main＝`b78267e`（事后 `ls-remote` 实测，为本地祖先），本地领先 2 提交待推（`69eb653`／`f234fa4`）；按约定追加本条 log（下次运行触发 commit+push 时一并补推），未改 raw/、未改绑 origin、未做额外操作。
