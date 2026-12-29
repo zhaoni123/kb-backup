@@ -5438,3 +5438,6 @@ aw/00_收件箱/文件/。
 ## [2026-12-29 20:01] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
 - 运行 `backup.sh` 有变更 → commit `31eefea`（1 文件／+3 行，提交上轮 19:00 追加的 log）；`git push origin HEAD:main` **推送失败**：`Connection timed out after 300047 milliseconds`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功，未重试、未改绑 origin。复核：追加 log 前 git status 干净；本地 HEAD＝`31eefea`，远端本轮网络不通（`git ls-remote` 亦失败：`Failed to connect to github.com:443`）无法查询，按上次已知 `0b13b2f` 记，本地领先 1 提交待推；origin＝zhaoni123/kb-backup，raw/ 与 _agent-tools/ 未动且入库文件数＝0。按约定仅追加本条 log（下次运行补推）。
 
+## [2026-12-29 21:00] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 运行 `backup.sh` 有变更 → commit `73ee87a`（1 文件／+3 行，提交上轮 20:01 追加的 log）；`git push origin HEAD:main` 推送成功（`0b13b2f..73ee87a`，上轮网络超时滞留的 `31eefea` 已一并推走）。复核：push 后 git status 干净；本地 HEAD＝远端 main＝`73ee87a`（`git ls-remote` 实测一致）；origin＝zhaoni123/kb-backup（未改绑），raw/ 与 _agent-tools/ 未动且入库文件数＝0。按约定仅追加本条 log（下次运行备份）。
+
