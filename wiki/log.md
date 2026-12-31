@@ -5516,3 +5516,6 @@ aw/00_收件箱/文件/。
 
 ## [2026-12-31 20:20] lint | 赵妮库第二十二轮每日体检（482 页实测） | 影响：[[2026-12-31巡检报告]]（新建）、本行
 - 分区脚本＝磁盘实测 482 页（＝上轮 [[2026-12-30巡检报告]] 落盘后基线），落盘本报告后 483；孤立页 0、BOM 0；悬链 249/1162（严格剔代码块 247/1158）、缺来源严格 43/放宽 37、非法 status 1（致公安意见书 final 待授权）、frontmatter 缺 7＋source16/tags5，均与上轮持平。必做项 `工作要求与习惯.md`「无更新」未改动；automation 2 个 ACTIVE 在位、3 项同步任务「待依赖到位」；raw 全程只读。
+
+## [2026-12-31 21:07] automation | 每小时备份兜底 | 影响：wiki/log.md（下次运行备份）
+- 运行 `backup.sh` 有变更 → commit `fbb8a7f`（1 文件／+1-1 行，wiki 页面改动）；`git push origin HEAD:main` **推送失败**：`Failed to connect to github.com:443 after 21098 ms`（网络中断），脚本按约定输出"推送失败…下次补推"、退出码 0，未虚报成功。复核：追加 log 前 git status 干净；本地 HEAD＝`fbb8a7f`，远端本轮 `ls-remote` 亦不通无法查询，按上次已知远端 main＝`8cb49fd` 记，本地约领先 3 提交待推（`7f55dd6`／`c6c60d1`／`fbb8a7f`）；origin＝zhaoni123/kb-backup（未改绑），raw/ 与 _agent-tools/ 未动且入库文件数＝0。按约定仅追加本条 log（下次运行补推）。
